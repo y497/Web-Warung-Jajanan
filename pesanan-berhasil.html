@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="bootstrap/style.css" />
+    <title>Warung Jajanan</title>
+  </head>
+
+  <body>
+    <!--NAVBAR-->
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">Warung Jajanan</h1>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!--PESANAN-->
+
+    <section class="success-page">
+      <div class="success-card">
+        <div class="success-icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <h1>Pesanan Berhasil</h1>
+
+        <p>
+          Terima kasih telah melakukan pemesanan di
+          <strong>Warung Buk Elin</strong>.
+        </p>
+
+        <div class="success-info">
+          <p>
+            <strong>📦 Produk :</strong>
+            <span id="produkBerhasil"></span>
+          </p>
+
+          <p>
+            <strong>💰 Harga :</strong>
+            <span id="hargaBerhasil"></span>
+          </p>
+        </div>
+
+        <p>
+          Pesanan Anda sedang diproses. Silakan menunggu konfirmasi dari
+          penjual.
+        </p>
+
+        <div class="success-button">
+          <a href="menu.html">
+            <i class="fa fa-home"></i>
+            Kembali ke Menu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // ================= AMBIL DATA DARI URL =================
+
+      const params = new URLSearchParams(window.location.search);
+
+      const produk = params.get("produk");
+
+      const harga = params.get("harga");
+
+      // ================= TAMPILKAN DATA =================
+
+      document.getElementById("produkBerhasil").textContent = produk || "-";
+
+      document.getElementById("hargaBerhasil").textContent = harga || "-";
+
+      // ================= HAMBURGER =================
+
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("navMenu");
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("active");
+          navMenu.classList.toggle("active");
+        });
+      }
+    </script>
+  </body>
+</html>
