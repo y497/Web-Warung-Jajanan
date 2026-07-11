@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="bootstrap/style.css" />
+    <title>Warung jajanan buk elin</title>
+  </head>
+
+  <body>
+    <!--NAVBAR-->
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">Warung Jajanan</h1>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!--HERO-->
+
+    <section class="contact-hero">
+      <div>
+        <h1>Hubungi Kami</h1>
+        <p>Kami siap melayani pertanyaan, kritik, maupun saran dari Anda.</p>
+      </div>
+    </section>
+
+    <!--MAPS -->
+
+    <section class="maps">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.331783966263!2d98.4842592734904!3d3.7376903492560576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3036d5f656c36b19%3A0xc3ec0e75a0b060d5!2sPonsel%20Numa!5e0!3m2!1sid!2sid!4v1782817241387!5m2!1sid!2sid"
+        width="600"
+        height="450"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      >
+      </iframe>
+    </section>
+
+    <!--CONTACT-->
+
+    <section class="contact-page">
+      <div class="contact-container">
+        <div class="contact-form">
+          <h2>Kirim Pesan</h2>
+
+          <form>
+            <input type="text" placeholder="Nama Lengkap" required />
+            <input type="email" placeholder="Email" required />
+            <input type="text" placeholder="Nomor WhatsApp" />
+            <textarea
+              id="pesan"
+              rows="6"
+              placeholder="Tulis pesan Anda..."
+              required
+            ></textarea>
+
+            <button type="submit">Kirim Pesan</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h2>Informasi Kontak</h2>
+          <div class="info-box">
+            <h3>📍 Alamat</h3>
+            <p>Sei Dendang</p>
+          </div>
+
+          <div class="info-box">
+            <h3>📞 WhatsApp</h3>
+            <p>0822-7773-9029</p>
+          </div>
+
+          <div class="info-box">
+            <h3>📧 Email</h3>
+            <p>cindywulandari113@gmail.com</p>
+          </div>
+
+          <div class="info-box">
+            <h3>🕘 Jam Operasional</h3>
+            <p>08.00 - 22.00 WIB</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--PENUTUP-->
+
+    <section class="contact-closing">
+      <div class="closing-card">
+        <h2>Terima Kasih</h2>
+
+        <p>
+          Terima kasih telah mengunjungi website
+          <strong>Warung Buk Elin</strong>. Jika Anda memiliki pertanyaan,
+          kritik, atau saran, jangan ragu untuk menghubungi kami. Kami akan
+          dengan senang hati melayani Anda.
+        </p>
+      </div>
+    </section>
+
+    <!--FOOTER-->
+
+    <footer>
+      <p>© 2026 Kedai Buk Elin | All Rights Reserved</p>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("navMenu");
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("active");
+          navMenu.classList.toggle("active");
+        });
+      }
+    </script>
+  </body>
+</html>
