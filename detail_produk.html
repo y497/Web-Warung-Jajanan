@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="bootstrap/style.css" />
+    <title>Warung Jajanan</title>
+  </head>
+
+  <body>
+    <!--NAVBAR-->
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">Warung Jajanan</h1>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!--DETAIL-->
+
+    <section class="detail-page">
+      <div class="detail-container">
+        <div class="detail-image">
+          <img id="gambarProduk" src="" alt="Produk" />
+        </div>
+
+        <div class="detail-content">
+          <span class="kategori" id="kategoriProduk"> Snack </span>
+          <h1 id="namaProduk"></h1>
+          <h2 id="hargaProduk"></h2>
+          <h3>Tentang Produk</h3>
+          <p id="deskripsiProduk"></p>
+
+          <h3>Komposisi</h3>
+
+          <ul id="komposisiProduk"></ul>
+
+          <div class="detail-button">
+            <a href="menu.html" class="btn-kembali"> ← Kembali </a>
+            <a id="btnBeli" class="btn-beli-detail"> 🛒 Beli Sekarang </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      // ================= AMBIL PARAMETER URL =================
+
+      const params = new URLSearchParams(window.location.search);
+
+      const id = params.get("produk");
+
+      // ================= DATABASE PRODUK =================
+
+      const produk = {
+        nuget: {
+          nama: "Nuget",
+          kategori: "Frozen Food",
+          harga: "Rp1.000",
+          gambar: "image/nuget.jpg",
+          deskripsi:
+            "Nugget adalah makanan olahan yang dibuat dari daging ayam pilihan yang dicampur dengan tepung dan bumbu, kemudian dilapisi tepung roti sehingga menghasilkan tekstur renyah di luar dan lembut di dalam. Cocok dijadikan lauk maupun camilan.",
+
+          komposisi: [
+            "Daging ayam",
+            "Tepung terigu",
+            "Tepung roti",
+            "Bumbu pilihan",
+            "Minyak nabati",
+          ],
+        },
+
+        chitato: {
+          nama: "Chitato",
+          kategori: "Snack",
+          harga: "Rp2.000",
+          gambar: "image/chitato.jpg",
+          deskripsi:
+            "Keripik kentang dengan tekstur renyah dan rasa gurih yang menjadi favorit semua kalangan.",
+          komposisi: ["Kentang", "Minyak nabati", "Garam", "Bumbu original"],
+        },
+
+        chitatolite: {
+          nama: "Chitato Lite",
+          kategori: "Snack",
+          harga: "Rp5.000",
+          gambar: "image/chitato life.jpg",
+          deskripsi:
+            "Keripik kentang tipis dengan rasa Aburi Seaweed yang gurih dan renyah.",
+          komposisi: [
+            "Kentang",
+            "Rumput laut",
+            "Garam",
+            "Gula",
+            "Bawang putih",
+          ],
+        },
+
+        cheetos: {
+          nama: "Cheetos",
+          kategori: "Snack",
+          harga: "Rp2.000",
+          gambar: "image/cheetos.jpg",
+          deskripsi: "Snack jagung renyah dengan rasa keju yang lezat.",
+          komposisi: ["Jagung", "Keju", "Garam", "Minyak nabati"],
+        },
+
+        kacangatom: {
+          nama: "Kacang Atom",
+          kategori: "Snack",
+          harga: "Rp2.000",
+          gambar: "image/kacang-atom.jpg",
+          deskripsi: "Kacang atom gurih dan renyah cocok dinikmati kapan saja.",
+          komposisi: ["Kacang tanah", "Tepung", "Garam", "Minyak"],
+        },
+
+        superco: {
+          nama: "Superco",
+          kategori: "Snack",
+          harga: "Rp1.000",
+          gambar: "image/superco.jpg",
+          deskripsi:
+            "Superco merupakan camilan ringan dengan rasa gurih dan renyah, cocok dinikmati kapan saja.",
+          komposisi: [
+            "Tepung terigu",
+            "Minyak nabati",
+            "Garam",
+            "Bumbu pilihan",
+          ],
+        },
+
+        superstar: {
+          nama: "Superstar",
+          kategori: "Snack",
+          harga: "Rp1.000",
+          gambar: "image/supestar.jpg",
+          deskripsi:
+            "Superstar adalah makanan ringan dengan rasa gurih dan tekstur renyah yang disukai berbagai kalangan.",
+          komposisi: ["Tepung", "Minyak nabati", "Garam", "Bumbu"],
+        },
+
+        tictac: {
+          nama: "Tic Tac",
+          kategori: "Permen",
+          harga: "Rp2.000",
+          gambar: "image/tic-tac.jpg",
+          deskripsi:
+            "Permen Tic Tac memiliki rasa segar dan praktis dibawa ke mana saja.",
+          komposisi: ["Gula", "Perisa mint", "Pengatur keasaman"],
+        },
+
+        baksogoreng: {
+          nama: "Bakso Goreng",
+          kategori: "Snack",
+          harga: "Rp1.000",
+          gambar: "image/bakso goreng.jpg",
+          deskripsi:
+            "Bakso goreng renyah dengan cita rasa gurih, cocok dijadikan camilan.",
+          komposisi: ["Tepung", "Bumbu", "Minyak nabati"],
+        },
+
+        kerupuk: {
+          nama: "Kerupuk Putih",
+          kategori: "Kerupuk",
+          harga: "Rp1.000",
+          gambar: "image/kerupuk.jpg",
+          deskripsi:
+            "Kerupuk putih gurih dan renyah yang cocok sebagai camilan maupun pelengkap makanan.",
+          komposisi: ["Tepung tapioka", "Garam", "Bawang putih"],
+        },
+
+        kopiko: {
+          nama: "Permen Kopiko",
+          kategori: "Permen",
+          harga: "Rp1.000 / 3 pcs",
+          gambar: "image/permen-kopiko.jpg",
+          deskripsi: "Permen rasa kopi dengan aroma khas yang menyegarkan.",
+          komposisi: ["Gula", "Glukosa", "Ekstrak kopi"],
+        },
+
+        popicecoklat: {
+          nama: "Pop Ice Coklat",
+          kategori: "Minuman",
+          harga: "Rp5.000",
+          gambar: "image/pop ice coklat.jpg",
+          deskripsi: "Minuman bubuk rasa coklat yang manis dan menyegarkan.",
+          komposisi: ["Gula", "Susu bubuk", "Kakao", "Perisa coklat"],
+        },
+
+        popicestrawberry: {
+          nama: "Pop Ice Strawberry",
+          kategori: "Minuman",
+          harga: "Rp5.000",
+          gambar: "image/pop ice strawbery.jpg",
+          deskripsi:
+            "Minuman bubuk rasa strawberry dengan rasa manis dan segar.",
+          komposisi: ["Gula", "Susu bubuk", "Perisa strawberry"],
+        },
+      };
+
+      // ================= TAMPILKAN DATA =================
+
+      const data = produk[id];
+
+      if (data) {
+        document.getElementById("namaProduk").innerHTML = data.nama;
+        document.getElementById("kategoriProduk").innerHTML = data.kategori;
+        document.getElementById("hargaProduk").innerHTML = data.harga;
+        document.getElementById("gambarProduk").src = data.gambar;
+        document.getElementById("deskripsiProduk").innerHTML = data.deskripsi;
+
+        let html = "";
+
+        data.komposisi.forEach(function (item) {
+          html += "<li>" + item + "</li>";
+        });
+
+        document.getElementById("komposisiProduk").innerHTML = html;
+        document.getElementById("btnBeli").href =
+          "pesanan-berhasil.html?produk=" +
+          encodeURIComponent(data.nama) +
+          "&harga=" +
+          encodeURIComponent(data.harga);
+      }
+    </script>
+  </body>
+</html>
