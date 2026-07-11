@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="bootstrap/style.css" />
+    <title>Warung jajanan buk elin</title>
+  </head>
+
+  <body>
+    <!--NAVBAR-->
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">Warung Jajanan</h1>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">Tentang Kami</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h2>Selamat Datang di Warung jajanan Buk Elin</h2>
+        <p>Makanan enak, harga bersahabat, suasana nyaman</p>
+
+        <a href="about.html" class="btn">Tentang Kami</a>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section class="about">
+      <h2>Tentang Warung</h2>
+
+      <p>
+        Warung Buk Elin menyediakan berbagai makanan dan minuman dengan rasa
+        lezat dan harga terjangkau.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Warung jajanan Buk Elin | All Rights Reserved</p>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("navMenu");
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("active");
+          navMenu.classList.toggle("active");
+        });
+      }
+    </script>
+  </body>
+</html>
